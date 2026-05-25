@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EducaCampo | Rosa & Dourado – Escola da Terra</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins e Lora -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FFF9F7;
+            color: #3D2B2A;
+            line-height: 1.5;
+        }
+
+        /* PALETA ROSA E DOURADO */
+        :root {
+            --rosa-profundo: #C4456C;
+            --rosa-medio: #D95881;
+            --rosa-claro: #FCE8EF;
+            --rosa-suave: #FFF2F6;
+            --dourado-principal: #E5B343;
+            --dourado-escuro: #CC9A2E;
+            --cafe-rosado: #8E5A5A;
+            --sombra-rosada: 0 20px 30px -12px rgba(196, 69, 108, 0.15);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Lora', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--rosa-profundo);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--dourado-principal);
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            color: white;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            font-weight: 400;
+            font-size: 0.8rem;
+            display: block;
+            color: #FFE1B3;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--dourado-principal);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(105deg, rgba(196, 69, 108, 0.88) 0%, rgba(141, 48, 77, 0.85) 100%), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center 35%;
+            color: white;
+            padding: 5rem 0 6rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-primario {
+            background: var(--dourado-principal);
+            color: #3D2B2A;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-primario:hover {
+            background: var(--dourado-escuro);
+            transform: scale(1.02);
+        }
+
+        /* Seções comuns */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            color: #3D2B2A;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--dourado-principal);
+            margin: 0.8rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Cards Diferenciais */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid #FFE0E8;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--sombra-rosada);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            color: var(--rosa-profundo);
+            margin-bottom: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #5A2D3A;
+        }
+
+        /* Metodologia em destaque */
+        .metodologia-bg {
+            background: var(--rosa-suave);
+        }
+
+        .flex-metodo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .metodo-texto {
+            flex: 1.2;
+        }
+
+        .metodo-texto h3 {
+            font-size: 1.8rem;
+            color: var(--rosa-profundo);
+            margin-bottom: 1rem;
+        }
+
+        .metodo-texto p {
+            margin-bottom: 1rem;
+            color: #4A3837;
+        }
+
+        .lista-verde {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .lista-verde li {
+            margin-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lista-verde i {
+            color: var(--dourado-principal);
+            font-size: 1.2rem;
+        }
+
+        .metodo-img {
+            flex: 1;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 18px 25px -12px rgba(0,0,0,0.2);
+        }
+
+        .metodo-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: 0.3s;
+        }
+
+        /* Estatísticas */
+        .estatisticas {
+            background: #FFF6F0;
+        }
+
+        .numeros-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .numero-item {
+            background: white;
+            border-radius: 50px;
+            padding: 1.5rem 2rem;
+            min-width: 180px;
+            box-shadow: 0 5px 12px rgba(196, 69, 108, 0.08);
+        }
+
+        .numero-grande {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--rosa-medio);
+            font-family: 'Lora', serif;
+        }
+
+        /* Depoimentos */
+        .depoimentos {
+            background: #FFF9F7;
+        }
+
+        .depo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .depo-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: var(--sombra-rosada);
+            border-left: 8px solid var(--dourado-principal);
+        }
+
+        .depo-text {
+            font-style: italic;
+            font-family: 'Lora', serif;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: #3D2B2A;
+        }
+
+        .depo-autor {
+            font-weight: 600;
+            color: var(--cafe-rosado);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Formulário de contato */
+        .contato {
+            background: #FCE8EF;
+        }
+
+        .form-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 2rem;
+            box-shadow: var(--sombra-rosada);
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .input-group input, .input-group textarea, .input-group select {
+            width: 100%;
+            padding: 12px 18px;
+            border: 1px solid #F5D0DB;
+            border-radius: 60px;
+            font-family: 'Poppins', sans-serif;
+            background: #FFFEFC;
+            font-size: 1rem;
+        }
+
+        .input-group textarea {
+            border-radius: 24px;
+            resize: vertical;
+        }
+
+        .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--rosa-profundo);
+            box-shadow: 0 0 0 3px rgba(196, 69, 108, 0.2);
+        }
+
+        .btn-submit {
+            background: var(--rosa-profundo);
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 12px;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-submit:hover {
+            background: #A13D58;
+        }
+
+        footer {
+            background: #5A2D3A;
+            color: #FFE0E0;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #FFE1B3;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--dourado-principal);
+        }
+
+        @media (max-width: 760px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .header .container {
+                flex-direction: column;
+            }
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-tree"></i>
+            <div>
+                <h1>EducaCampo</h1>
+                <span>escola do campo, raízes no futuro</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#metodologia">Pedagogia</a></li>
+            <li><a href="#depoimentos">Vivências</a></li>
+            <li><a href="#contato">Apoiar</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <h2>Educação que nasce da terra e floresce em saberes</h2>
+            <p>Valorizando o modo de vida camponês, a agroecologia e a formação integral. Uma escola com identidade, território e esperança.</p>
+            <a href="#contato" class="btn-primario"><i class="fas fa-hand-peace"></i> Participe</a>
+        </div>
+    </section>
+
+    <!-- SOBRE / PILARES -->
+    <section id="sobre">
+        <div class="container">
+            <h2 class="section-title">Educação do Campo é direito e resistência</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Pedagogia da Alternância</h3>
+                    <p>Estudantes alternam tempo-escola e tempo-comunidade, unindo teoria e prática na própria realidade rural.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h3>Currículo contextualizado</h3>
+                    <p>Conteúdos ligados à agricultura familiar, cultura local, história do campo e soberania alimentar.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-people-arrows"></i>
+                    <h3>Gestão democrática</h3>
+                    <p>Famílias, educadores e estudantes constroem juntos o projeto político-pedagógico da escola.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-water"></i>
+                    <h3>Sustentabilidade e Agroecologia</h3>
+                    <p>Hortas pedagógicas, sistemas agroflorestais e educação ambiental para cuidar da casa comum.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METODOLOGIA DIFERENCIADA -->
+    <section id="metodologia" class="metodologia-bg">
+        <div class="container flex-metodo">
+            <div class="metodo-texto">
+                <h3><i class="fas fa-chalkboard-user"></i> Conheça nossa experiência</h3>
+                <p>Há mais de 15 anos atuamos na formação de educadores e na implementação de escolas do campo com metodologias ativas e respeito à territorialidade.</p>
+                <ul class="lista-verde">
+                    <li><i class="fas fa-check-circle"></i> Mais de 85% dos jovens permanecem na comunidade com projetos de vida.</li>
+                    <li><i class="fas fa-check-circle"></i> Formação continuada para professores rurais.</li>
+                    <li><i class="fas fa-check-circle"></i> Intercâmbio entre escolas camponesas da América Latina.</li>
+                    <li><i class="fas fa-check-circle"></i> Uso de tecnologias sociais e sementes crioulas como ferramenta de ensino.</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>“Escola ativa, chão de conhecimento e mãos que transformam”</strong> — princípio que guia nossa rede de apoio.</p>
+            </div>
+            <div class="metodo-img">
+                <img src="https://images.unsplash.com/photo-1581094288338-1c69e72f4c8d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Crianças na escola do campo plantando mudas">
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTATÍSTICAS DE IMPACTO -->
+    <section class="estatisticas">
+        <div class="container">
+            <h2 class="section-title">Nossa caminhada em números</h2>
+            <div class="numeros-grid">
+                <div class="numero-item">
+                    <div class="numero-grande">+150</div>
+                    <div>Comunidades atendidas</div>
+                </div>
+                <div class="numero-item">
+                    <div class="numero-grande">3.800</div>
+                    <div>Estudantes beneficiados</div>
+                </div>
+                <div class="numero-item">
+                    <div class="numero-grande">92%</div>
+                    <div>Índice de aprovação</div>
+                </div>
+                <div class="numero-item">
+                    <div class="numero-grande">32</div>
+                    <div>Escolas parceiras</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS (VOZES DO CAMPO) -->
+    <section id="depoimentos" class="depoimentos">
+        <div class="container">
+            <h2 class="section-title">Quem semeia, colhe histórias</h2>
+            <div class="depo-grid">
+                <div class="depo-card">
+                    <div class="depo-text">“Minha filha aprende sobre a importância das sementes nativas e da roça. A escola do campo devolveu o orgulho da família agricultora.”</div>
+                    <div class="depo-autor"><i class="fas fa-user-circle"></i> Maria de Lourdes, mãe de aluna – PA Tomé-Açu</div>
+                </div>
+                <div class="depo-card">
+                    <div class="depo-text">“Ser professor em uma escola de alternância é transformador. Vejo meus alunos construindo conhecimento com a vida real, discutindo agroecologia e cidadania.”</div>
+                    <div class="depo-autor"><i class="fas fa-chalkboard"></i> Prof. Raimundo Sousa – Escola Família Agrícola</div>
+                </div>
+                <div class="depo-card">
+                    <div class="depo-text">“Participei do projeto de levantamento de nascentes da comunidade. Aprendi ciência, cartografia e cuido da natureza. Quero ser técnico ambiental.”</div>
+                    <div class="depo-autor"><i class="fas fa-graduation-cap"></i> Juliana Costa – aluna do 3º ano Ensino Médio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULÁRIO DE CONTATO -->
+    <section id="contato" class="contato">
+        <div class="container">
+            <h2 class="section-title">Fortaleça a educação que brota do campo</h2>
+            <div class="form-wrapper">
+                <form id="formCampo">
+                    <div class="input-group">
+                        <input type="text" id="nome" placeholder="Seu nome completo" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="email" placeholder="Seu melhor e-mail" required>
+                    </div>
+                    <div class="input-group">
+                        <select id="interesse">
+                            <option value="">Como deseja contribuir?</option>
+                            <option>Voluntariado</option>
+                            <option>Parceria institucional</option>
+                            <option>Formação de educadores</option>
+                            <option>Doação / Apoio técnico</option>
+                            <option>Conhecer mais sobre educação no campo</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <textarea rows="4" id="mensagem" placeholder="Deixe sua mensagem ou dúvida sobre o universo das escolas do campo..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
+                    <p id="formFeedback" style="margin-top: 16px; font-size: 0.85rem; text-align: center;"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="#sobre">Iniciativa</a>
+            <a href="#metodologia">Metodologia</a>
+            <a href="#depoimentos">Comunidades</a>
+            <a href="#contato">Apoio</a>
+        </div>
+        <p>🌾 EducaCampo — Movimento pela valorização da Escola do Campo e da Pedagogia da Alternância.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;"><i class="far fa-copyright"></i> 2025 | Respeito à diversidade camponesa, agroecologia e saberes tradicionais.</p>
+    </div>
+</footer>
+
+<script>
+    // Simples validação e feedback no formulário
+    const form = document.getElementById('formCampo');
+    const feedbackSpan = document.getElementById('formFeedback');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nome = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const interesse = document.getElementById('interesse').value;
+        if (!nome || !email) {
+            feedbackSpan.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Preencha nome e e-mail.';
+            feedbackSpan.style.color = '#b85c1a';
+            return;
+        }
+        if (!email.includes('@') || !email.includes('.')) {
+            feedbackSpan.innerHTML = '<i class="fas fa-envelope"></i> E-mail inválido.';
+            feedbackSpan.style.color = '#b85c1a';
+            return;
+        }
+        // Simula envio com sucesso
+        feedbackSpan.innerHTML = '<i class="fas fa-seedling"></i> Mensagem enviada com sucesso! Em breve entraremos em contato para fortalecer a educação no campo.';
+        feedbackSpan.style.color = '#C4456C';
+        form.reset();
+        setTimeout(() => {
+            feedbackSpan.innerHTML = '';
+        }, 5000);
+    });
+</script>
+</body>
+</html>
